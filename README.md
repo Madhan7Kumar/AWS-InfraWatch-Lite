@@ -423,3 +423,68 @@ Cron automates repetitive tasks in Linux by executing scripts at scheduled inter
 
 ### 8. Region Usage Summary
 ![Region Usage Summary](screenshots/T1-REGION.JPG)
+
+## Future Improvements
+
+AWS InfraWatch Lite currently provides centralized monitoring of IAM users, EC2 instances, S3 buckets and AWS activity. The following enhancements can be introduced in future versions to improve its functionality, automation, scalability and deployment process.
+
+### 1. Support for Additional AWS Services
+
+Extend the monitoring dashboard to support additional AWS services, such as:
+
+- Amazon RDS
+- AWS Lambda
+- Amazon VPC
+- Elastic Load Balancing
+
+### 2. Automated Data Collection Using Amazon EventBridge
+
+Enhance the existing Cron-based data refresh mechanism by introducing Amazon EventBridge Scheduler to trigger the data collection process automatically.
+
+EventBridge can trigger an AWS Lambda function that uses Boto3 to retrieve AWS resource information and update the cached data in Amazon RDS MySQL.
+
+### 3. Advanced Monitoring Dashboard
+
+Improve the dashboard by introducing interactive charts, graphs and visual summaries to display resource distribution, status and usage across AWS regions.
+
+### 4. Real-Time Resource Monitoring
+
+Introduce event-driven monitoring to detect important AWS resource changes and update the dashboard more frequently instead of relying only on scheduled data collection.
+
+### 5. Advanced User Activity Tracking
+
+Enhance CloudTrail integration to provide detailed information about API activities, user actions, resource creation and resource modification.
+
+### 6. Resource Usage Analytics
+
+Introduce historical data analysis and resource usage reports to help administrators understand resource utilization and identify unused or underutilized resources.
+
+### 7. Improved Application Security
+
+Enhance application security by implementing role-based access control, stronger authentication mechanisms and secure credential management.
+
+### 8. Monitoring Notifications
+
+Integrate Amazon CloudWatch and Amazon SNS to send notifications about important resource status changes, monitoring events and potential issues.
+
+### 9. Multi-Region Monitoring
+
+Enhance the dashboard to provide a consolidated view of AWS resources across multiple regions, including region-wise resource summaries and comparisons.
+
+### 10. Application Containerization Using Docker
+
+Containerize the Flask application using Docker to simplify deployment and environment management.
+
+Docker can package the application, Python dependencies and configurations into a container image, ensuring a consistent environment across development, testing and production.
+
+### 11. CI/CD Automation Using Jenkins
+
+Integrate Jenkins to automate the application build, testing and deployment process.
+
+A Jenkins pipeline can be configured to retrieve the latest source code from GitHub, install dependencies, execute tests, build the Docker image and deploy the updated application to Amazon EC2.
+
+This can reduce manual deployment effort and improve deployment consistency.
+
+### Future Goal
+
+The objective is to evolve AWS InfraWatch Lite into a comprehensive AWS monitoring platform with automated data collection, centralized resource visibility, advanced user activity tracking, containerized deployment and automated CI/CD pipelines.
