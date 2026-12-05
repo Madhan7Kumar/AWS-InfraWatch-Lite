@@ -29,4 +29,10 @@ The major features of the proposed system include:
 - Activity Tracking: Uses AWS CloudTrail to retrieve API activity events and identify associated user identities.
 - Database Integration: Uses Amazon RDS MySQL to store application data and cached resource information.
 - Automatic Data Refresh: Uses Cron jobs to periodically collect and update AWS resource information.
+
+  ## Architecture Diagram
+
+The project follows a three-tier architecture consisting of the Presentation Layer, Application Layer and Database Layer.
+
+![AWS InfraWatch Lite Architecture](FINAL_AR_DIAGRAM.png)
 Overall, AWS InfraWatch Lite helps administrators simplify AWS resource monitoring, improve resource visibility and track user-related activities through a centralized web-based application.
