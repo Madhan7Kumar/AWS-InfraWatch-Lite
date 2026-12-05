@@ -36,3 +36,97 @@ The project follows a three-tier architecture consisting of the Presentation Lay
 
 ![AWS InfraWatch Lite Architecture](FINAL_AR_DIAGRAM.png)
 Overall, AWS InfraWatch Lite helps administrators simplify AWS resource monitoring, improve resource visibility and track user-related activities through a centralized web-based application.
+
+
+1. Presentation Layer – Frontend Delivery
+Administrator / Web Browser
+- Accesses the AWS InfraWatch Lite application.
+- Logs in to the monitoring dashboard.
+- Views AWS resource and IAM user-related information.
+⬇️
+
+HTML / CSS Frontend
+- Provides the user interface.
+- Displays the login page and monitoring dashboard.
+- Presents IAM users, services, resource details and region information.
+⬇️
+
+Apache Web Server
+- Receives incoming HTTP requests.
+- Handles web traffic and forwards application requests to Flask through mod_wsgi.
+2. Application Layer – Backend Processing
+Amazon VPC
+- Provides an isolated network environment for the application and database.
+- Contains the public subnet and private subnet used by the project.
+⬇️
+
+Amazon EC2 – Application Server (Public Subnet)
+- Hosts the AWS InfraWatch Lite application.
+- Runs Ubuntu Linux.
+- Provides the environment for Apache, Flask and Python application code.
+⬇️
+
+Apache + mod_wsgi
+- Apache receives HTTP requests.
+- mod_wsgi connects Apache with the Flask application.
+⬇️
+
+Flask (Python Backend)
+- Handles administrator login and application logic.
+- Processes dashboard requests.
+- Retrieves information from the database.
+- Sends information to frontend HTML templates.
+⬇️
+
+Boto3 – AWS SDK for Python
+- Connects the Flask application with AWS services.
+- Uses AWS APIs to collect resource and user-related information.
+AWS Services Integration
+- IAM: Retrieves IAM user information.
+- EC2: Retrieves EC2 instance details and status.
+- S3: Retrieves S3 bucket information and region details.
+- CloudTrail: Retrieves AWS API activity events to identify associated user identities.
+⬇️
+
+Cron Job + refresh_cache.py
+- Executes the Python cache refresh script periodically (every 10 minutes).
+- Collects updated AWS resource information using Boto3.
+- Updates the cached information in RDS MySQL.
+⬇️
+
+SSM Session Manager
+- Provides secure administration access to the EC2 instance.
+- Allows server management without relying on direct SSH access, when configured.
+3. Database Layer – Data Storage
+Amazon RDS for MySQL (Private Subnet)
+- Stores application user information.
+- Stores IAM user and resource-related information collected by the application.
+- Maintains cached AWS resource information.
+- Supports dashboard data retrieval.
+⬇️
+
+PyMySQL
+- Connects the Flask application with Amazon RDS MySQL.
+- Executes SQL queries.
+- Reads and writes application and cached resource data.
+⬇️
+
+MySQL Database Tables
+- app_users – Application login information.
+- users – IAM user information.
+- resources – AWS resource information.
+- region_summary_cache – Cached regional usage summary.
+- user_resource_cache – Cached user-resource information.
+
+# AWS Services Used
+AWS Service	Purpose
+Amazon EC2	Hosts the InfraWatch Lite application using Ubuntu, Apache and Flask
+Amazon RDS for MySQL	Stores application login details, IAM user information, resource details and cached data
+Amazon VPC	Provides an isolated network environment for the application and database
+Amazon VPC Subnets	Separates the application server (public subnet) and database (private subnet)
+Internet Gateway (IGW)	Enables internet connectivity for the public subnet
+AWS IAM	Manages identities and permissions required to access AWS resources
+Amazon S3	Provides S3 bucket information for monitoring
+AWS CloudTrail	Records AWS API activity and helps identify associated user identities
+AWS Systems Manager (SSM)	Provides secure EC2 instance administration through Session Manager
+Security Groups	Controls network traffic between the EC2 application server and RDS database
