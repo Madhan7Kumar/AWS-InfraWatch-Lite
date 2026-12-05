@@ -118,15 +118,17 @@ MySQL Database Tables
 - region_summary_cache – Cached regional usage summary.
 - user_resource_cache – Cached user-resource information.
 
-# AWS Services Used
-AWS Service	Purpose
-Amazon EC2	Hosts the InfraWatch Lite application using Ubuntu, Apache and Flask
-Amazon RDS for MySQL	Stores application login details, IAM user information, resource details and cached data
-Amazon VPC	Provides an isolated network environment for the application and database
-Amazon VPC Subnets	Separates the application server (public subnet) and database (private subnet)
-Internet Gateway (IGW)	Enables internet connectivity for the public subnet
-AWS IAM	Manages identities and permissions required to access AWS resources
-Amazon S3	Provides S3 bucket information for monitoring
-AWS CloudTrail	Records AWS API activity and helps identify associated user identities
-AWS Systems Manager (SSM)	Provides secure EC2 instance administration through Session Manager
-Security Groups	Controls network traffic between the EC2 application server and RDS database
+## AWS Services Used
+
+| AWS Service | Purpose |
+|---|---|
+| Amazon EC2 | Hosts the InfraWatch Lite application using Ubuntu, Apache and Flask. |
+| Amazon RDS for MySQL | Stores application login details, IAM user information, resource details and cached data. |
+| Amazon VPC | Provides an isolated network environment for the application and database. |
+| Amazon VPC Subnets | Separates the application server (public subnet) and database (private subnet). |
+| Internet Gateway (IGW) | Enables internet connectivity for the public subnet. |
+| AWS IAM | Manages identities and permissions required to access AWS resources. |
+| Amazon S3 | Provides S3 bucket information for monitoring. |
+| AWS CloudTrail | Records AWS API activity and helps identify associated user identities. |
+| AWS Systems Manager (SSM) | Provides secure EC2 instance administration through Session Manager. |
+| Security Groups | Controls network traffic between the EC2 application server and RDS database. |
