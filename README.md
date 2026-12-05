@@ -397,3 +397,29 @@ Updated Dashboard Information
 Cron automates repetitive tasks in Linux by executing scripts at scheduled intervals. It helps keep the monitoring dashboard data updated without requiring manual execution.
 | AWS Systems Manager (SSM) | Provides secure EC2 instance administration through Session Manager. |
 | Security Groups | Controls network traffic between the EC2 application server and RDS database. |
+
+## Website Screenshots
+
+### 1. Login Page
+![Login Page](screenshots/LOGIN.JPG)
+
+### 2. Dashboard
+![Dashboard](screenshots/DASHBOARD.JPG)
+
+### 3. IAM Users
+![IAM Users](screenshots/IAM.JPG)
+
+### 4. EC2 Resources
+![EC2 Resources](screenshots/EC2.JPG)
+
+### 5. S3 Resources
+![S3 Resources](screenshots/S3-R.JPG)
+
+### 6. S3 Resource Details
+![S3 Resource Details](screenshots/S333.JPG)
+
+### 7. Dashboard View
+![Dashboard View](screenshots/T1-D.JPG)
+
+### 8. Region Usage Summary
+![Region Usage Summary](screenshots/T1-REGION.JPG)
