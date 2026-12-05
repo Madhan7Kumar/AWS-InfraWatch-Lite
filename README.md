@@ -130,5 +130,270 @@ MySQL Database Tables
 | AWS IAM | Manages identities and permissions required to access AWS resources. |
 | Amazon S3 | Provides S3 bucket information for monitoring. |
 | AWS CloudTrail | Records AWS API activity and helps identify associated user identities. |
+
+## Major Problems Faced During Implementation
+
+### 1. EC2 SSH Connection Timeout
+
+**Problem**
+
+The EC2 instance was running, but SSH access from the local Windows machine using PuTTY was failing with a connection timeout.
+
+**Troubleshooting**
+
+The following configurations were checked:
+
+- EC2 instance status checks
+- Public IPv4 address
+- Subnet route table
+- Internet Gateway configuration
+- Security Group inbound rules
+- SSH port 22 access
+
+**Cause**
+
+The public IP address of the EC2 instance had changed, but the Security Group SSH inbound rule still contained the previous public IP address.
+
+**Resolution**
+
+The SSH inbound rule was updated with the current public IP address. After updating the rule, SSH access was successfully established.
+
+**Key Finding**
+
+An EC2 instance can be running and healthy but still be inaccessible if its network configuration or Security Group rules are incorrect.
+
+---
+
+### 2. Boto3 NoRegionError
+
+**Problem**
+
+While integrating the EC2 service with the Python application, Boto3 returned the following error:
+
+```text
+NoRegionError: You must specify a region.
+```
+
+The application could not retrieve EC2 instance information because the AWS region was not specified.
+
+**Troubleshooting**
+
+The Boto3 client configuration was reviewed to verify whether the AWS region had been configured.
+
+**Resolution**
+
+The AWS region was explicitly specified while creating the Boto3 client.
+
+```python
+ec2 = boto3.client(
+    'ec2',
+    region_name='ap-south-1'
+)
+```
+
+After specifying the region, the application successfully retrieved EC2 instance information.
+
+**Key Finding**
+
+Boto3 requires a valid AWS region configuration for regional services such as EC2. Specifying the correct region helps ensure that API requests are sent to the intended AWS region.
+
+---
+
+### 3. AWS IAM Permission Issues
+
+**Problem**
+
+During AWS service integration, the application required permission to retrieve information about IAM users, EC2 instances, S3 buckets and CloudTrail events.
+
+Insufficient IAM permissions could prevent the application from retrieving the required information.
+
+**Troubleshooting**
+
+The IAM permissions associated with the application were reviewed.
+
+The required API actions included:
+
+- `iam:ListUsers`
+- `ec2:DescribeInstances`
+- `ec2:DescribeRegions`
+- `s3:ListAllMyBuckets`
+- `s3:GetBucketLocation`
+- `cloudtrail:LookupEvents`
+
+**Resolution**
+
+The required permissions were reviewed and configured to allow the application to retrieve the necessary AWS resource information.
+
+**Key Finding**
+
+Boto3 uses AWS credentials and IAM permissions to communicate with AWS services. Having valid credentials alone does not guarantee access to every AWS API operation.
+
+---
+
+### 4. Amazon RDS Database Connection Issues
+
+**Problem**
+
+During the integration of the Flask application with Amazon RDS MySQL, database connection issues prevented the application from communicating with the database.
+
+**Troubleshooting**
+
+The following configurations were verified:
+
+- RDS instance status
+- RDS endpoint
+- Database name
+- Database username and password
+- MySQL port 3306
+- Security Group inbound rules
+- Database connectivity from the EC2 instance
+
+The database connection was also tested directly from the EC2 instance.
+
+**Resolution**
+
+The database configuration and network connectivity were reviewed and corrected. After resolving the connection issues, the application successfully connected to Amazon RDS.
+
+The following message confirmed the connection:
+
+```text
+RDS Connection Successful
+```
+
+**Key Finding**
+
+Successful database connectivity depends on the database status, correct endpoint, authentication details and network access between EC2 and RDS.
+
+---
+
+### 5. MySQL Table Creation and SQL Syntax Errors
+
+**Problem**
+
+While creating the database tables for InfraWatch Lite, SQL syntax errors occurred during table creation and database operations.
+
+These errors prevented the required database structure from being created correctly.
+
+**Troubleshooting**
+
+The following items were reviewed:
+
+- SQL table creation statements
+- Column names and data types
+- Primary key definitions
+- SQL syntax
+- Database selection
+
+**Resolution**
+
+The SQL statements were reviewed and corrected. The database tables were then created successfully.
+
+**Key Finding**
+
+Correct database structure and SQL syntax are important for storing and retrieving application information reliably.
+
+---
+
+### 6. Apache and mod_wsgi Configuration
+
+**Problem**
+
+After developing the Flask application, configuring it to run through Apache required additional setup.
+
+Apache needed to communicate with the Python Flask application to handle incoming web requests.
+
+**Troubleshooting**
+
+The following configurations were reviewed:
+
+- Apache web server configuration
+- Python virtual environment
+- Flask application location
+- mod_wsgi installation and configuration
+- Application entry point
+- Apache error logs
+
+**Resolution**
+
+Apache and mod_wsgi were configured to connect the Flask application with the web server.
+
+Apache receives incoming HTTP requests and mod_wsgi forwards application requests to Flask for processing.
+
+**Key Finding**
+
+Flask handles application logic, while Apache serves as the web server. mod_wsgi acts as the interface between Apache and the Python application.
+
+---
+
+### 7. AWS Resource Information Retrieval Using Boto3
+
+**Problem**
+
+During the development of the monitoring dashboard, information needed to be retrieved from multiple AWS services, including IAM, EC2, S3 and CloudTrail.
+
+Each AWS service provides different API operations and response structures.
+
+**Troubleshooting**
+
+The Boto3 service integrations were tested individually to verify that the application could retrieve the required information.
+
+The following integrations were checked:
+
+- IAM user listing
+- EC2 instance information
+- EC2 region information
+- S3 bucket listing
+- S3 bucket location
+- CloudTrail event lookup
+
+**Resolution**
+
+The required Boto3 clients and API operations were configured for the respective AWS services. The application was then able to retrieve the required information for the monitoring dashboard.
+
+**Key Finding**
+
+Boto3 provides a programmatic way to interact with AWS services. Each service requires the appropriate client, API operation, region configuration where applicable, and IAM permissions.
+
+### 8. Automatic AWS Data Refresh Using Cron Job
+
+**Problem**
+
+The monitoring dashboard requires updated AWS resource information. Manually executing the data collection script every time would be inefficient and would not provide automatic data updates.
+
+**Troubleshooting**
+
+The following configurations were reviewed:
+
+- Cron job configuration
+- Scheduled execution interval
+- Python virtual environment path
+- refresh_cache.py script location
+- Database connectivity
+- Script execution permissions
+- Cron execution logs
+
+**Resolution**
+
+A Cron job was configured to execute the `refresh_cache.py` script automatically at regular intervals.
+
+The script uses Boto3 to retrieve the required AWS resource information and updates the cached data in Amazon RDS MySQL.
+
+**Execution Flow**
+
+Cron Job  
+↓  
+refresh_cache.py 
+↓  
+Boto3 AWS API Calls  
+↓  
+IAM / EC2 / S3 / CloudTrail  
+↓  
+Amazon RDS MySQL  
+↓  
+Updated Dashboard Information
+
+**Key Finding**
+
+Cron automates repetitive tasks in Linux by executing scripts at scheduled intervals. It helps keep the monitoring dashboard data updated without requiring manual execution.
 | AWS Systems Manager (SSM) | Provides secure EC2 instance administration through Session Manager. |
 | Security Groups | Controls network traffic between the EC2 application server and RDS database. |
